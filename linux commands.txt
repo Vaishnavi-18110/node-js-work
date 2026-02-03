@@ -1,0 +1,404 @@
+
+LINUX & SHELL SCRIPTING - MY LEARNING JOURNEY
+B.Tech CSE 3rd Year | Date: 14-01-2026
+================================================================================
+
+UNDERSTANDING THE CORE: KERNEL SPACE VS USER SPACE
+--------------------------------------------------------------------------------
+
+Kernel Space → OS ka core hota hai jahan CPU, memory, aur drivers rehte hain
+Privileged operations yahan execute hote hain
+
+User Space → Jahan hum commands aur scripts chalate hain
+Normal applications aur user programs yahan run hote hain
+
+Basically, kernel space = brain of OS, user space = jahan hum kaam karte hain!
+
+
+--------------------------------------------------------------------------------
+FILE SYSTEM BASICS
+--------------------------------------------------------------------------------
+
+Current Location & Navigation
+------------------------------
+pwd                    # Abhi hum kahan hain? Current directory batata hai
+whoami                 # Currently logged in user ka naam dikhata hai (shreya)
+id                     # User ki UID, GID aur groups ki detailed info
+
+Directory Symbols
+-----------------
+.                      # Dot = current directory ko represent karta hai
+..                     # Double dot = parent directory (ek level upar)
+cd ..                  # Ek level upar wali directory mein chale jao
+
+
+--------------------------------------------------------------------------------
+FILE & DIRECTORY MANAGEMENT
+--------------------------------------------------------------------------------
+
+Creating Directories
+--------------------
+mkdir practice                              # Single folder banao
+mkdir -p practice/2026/january/week1        # Pura nested structure ek hi shot mein!
+
+Creating Files
+--------------
+touch s1.txt s2.txt                        # Ek saath do empty files create karo
+nano Shreya.sh                             # Nano editor se file banao aur edit karo
+
+Nano Editor ke shortcuts:
+  - Ctrl + O → File save karne ke liye
+  - Enter → Filename confirm karne ke liye
+  - Ctrl + X → Editor se bahar aane ke liye
+
+Listing Files
+-------------
+ls                     # Simple file list
+ls -li                 # Detailed view: inode number + permissions dikhata hai
+
+Copying, Moving & Deleting
+---------------------------
+cp file1.txt file2.txt        # File copy karo
+mv old.txt new.txt            # File move ya rename karo
+rm s1.txt                     # File delete karo
+rm -r foldername              # Pura folder delete karo (-r = recursive)
+
+Viewing File Content
+--------------------
+cat s1.txt                    # File ka pura content screen pe dikhao
+less s1.txt                   # File ko page by page dekhne ke liye (Space se aage, q se exit)
+tail s1.txt                   # File ki last 10 lines dikhata hai
+tail -f server.log            # Real-time file monitoring (logs dekhne ke liye best)
+
+
+--------------------------------------------------------------------------------
+SEARCHING FILES & TEXT
+--------------------------------------------------------------------------------
+
+Finding Files
+-------------
+find . -name "s1.txt"         # Current directory aur uske andar se file dhundho
+
+GREP - Text Search ka Superpower
+---------------------------------
+GREP command use to search string in the file.
+
+Basic Syntax:
+  grep "and" file.txt              # File ke andar specific word search karo
+  grep -i "and" file.txt           # Case insensitive search (AND, and, AnD sab match)Capital/small mein differ nhi karega
+  grep -c "and" file.txt           # Word kitni baar aaya? Count karo!
+  grep -inc "and" file.txt         # Case insensitive + count dono ek saath
+
+Real-world GREP Practice Questions:
+
+Q1. You have a log file called server.log. Find all lines containing the word "failed"
+ANS: grep "failed" server.log
+
+Q2. Search for "TODO" in all Python files (.py) in your current folder.
+ANS: grep "TODO" *.py
+
+Q3. Count how many times "password" appears in a file called config.txt.
+ANS: grep -c "password" config.txt
+(Ya case insensitive ke liye: grep -ci "password" config.txt)
+
+Q4. Find all email addresses containing "gmail" in contacts.txt (case-insensitive)
+ANS: grep -i "gmail" contacts.txt
+
+Other useful examples:
+cat s1.txt | grep "hello"             # File content ko grep ke through filter karo
+
+
+--------------------------------------------------------------------------------
+INODES & HARD LINKS
+--------------------------------------------------------------------------------
+
+What is Inode?
+--------------
+Inode = File ki actual identity, uska unique ID number
+Filename change ho sakta hai par inode same rehta hai!
+
+Creating Hard Links
+-------------------
+ln s1.txt s1_link.txt         # s1.txt ka hard link banao
+
+Hard Link Test:
+  rm s1.txt                     # Original file delete karo
+  ls -li                        # Dekho, inode same hai!
+  cat s1_link.txt               # Link wali file abhi bhi kaam kar rahi hai!
+
+
+--------------------------------------------------------------------------------
+PRACTICE QUESTIONS - DIRECTORY & FILE MANAGEMENT
+--------------------------------------------------------------------------------
+
+Q1. Create Directory Structure
+Using one command, create the following directory structure:
+practice/2026/january/week1
+
+ANS: mkdir -p practice/2026/january/week1
+(-p flag parent directories bhi create kar deta hai)
+
+Q2. Create Files
+Move into the week1 directory and create these files:
+file1.txt
+file2.txt
+
+ANS: cd practice/2026/january/week1
+touch file1.txt file2.txt
+(Ya: touch 'file1.txt' 'file2.txt')
+
+Q3. List Files with Inode Numbers
+List all files in the week1 directory such that:
+- Inode numbers are visible
+- File permissions are shown
+
+ANS: ls -li
+(-l = long format with permissions, -i = inode numbers)
+
+Q4. Create a Hard Link
+Create a hard link named file1_link.txt for the file file1.txt.
+
+ANS: ln file1.txt file1_link.txt
+
+Q5. Verify Hard Link Behavior
+Delete file1.txt and then:
+- Check whether file1_link.txt still exists
+- Display the contents of file1_link.txt
+- List inode numbers again and observe the result
+
+ANS: rm file1.txt
+     ls -li
+     cat file1_link.txt
+     (file1_link.txt abhi bhi exist karega because hard link independent hota hai)
+
+
+--------------------------------------------------------------------------------
+PERMISSIONS & OWNERSHIP
+--------------------------------------------------------------------------------
+
+Changing Permissions
+--------------------
+chmod 777 s1.txt              # Sabko sab permissions (read, write, execute)
+chmod u+x ab.sh           # Sirf owner ko execute permission do
+chmod +x ab.sh            # File ko executable banao
+
+Permission Numbers Explained:
+  7 = read + write + execute (4+2+1)
+  6 = read + write (4+2)
+  5 = read + execute (4+1)
+  4 = read only
+
+Changing Ownership
+------------------
+chown vr s1.txt           # File ka owner change karo
+
+
+--------------------------------------------------------------------------------
+INPUT/OUTPUT REDIRECTION
+--------------------------------------------------------------------------------
+
+echo "hello" > s1.txt         # File ke andar purana data replace karke naya likho
+echo "world" >> s1.txt        # File ke end mein new data add karo (append)
+cat s1.txt | grep "hello"     # Output ko pipe karke next command ko do
+
+Difference samjho:
+  > = Overwrite (purana data jaayega)
+  >> = Append (purane data ke saath add hoga)
+
+
+--------------------------------------------------------------------------------
+SYSTEM INFORMATION & PROCESS MANAGEMENT
+--------------------------------------------------------------------------------
+
+echo $PATH                    # System ke executable paths dekho
+date                          # Current date aur time
+cal                           # Current month ka calendar
+df                            # Disk space usage dikhata hai (kitni space bachi hai)
+df -h                         # Human-readable format mein disk usage (GB/MB mein)
+kill 1234                     # Process ID 1234 wale process ko band karo
+
+
+--------------------------------------------------------------------------------
+SHELL SCRIPTING BASICS
+--------------------------------------------------------------------------------
+
+IMPORTANT: File banane ke steps (Date: 14-01-2026)
+--------------------------------------------------
+nano Shreya.sh                # Nano editor se file banao
+                              # Content likho
+Ctrl + O                      # File save karo
+Enter                         # Filename confirm karo
+Ctrl + X                      # Editor se bahar aao
+
+My First Script: vr.sh
+---------------------------
+#!/bin/bash
+
+# Variables declare karo
+name="vr"
+city="mathura"
+color="Purple"
+
+# Variables ko use karo
+echo "My name is $name, I live in $city and my favourite color is $color."
+
+# User se input lo
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+
+# Calculation karo
+sum=$((a + b))
+echo "Sum is: $sum"
+
+# Date ke sath file banao
+today=$(date +%F)
+touch s1_$today.txt
+
+# Personal greeting
+read -p "Enter username: " user
+echo "Hello $user, welcome!"
+
+Script Run Karne ke Steps
+--------------------------
+chmod +x vr.sh            # Pehle executable banao
+./vr.sh                   # Phir run karo
+
+
+--------------------------------------------------------------------------------
+PRACTICE QUESTIONS - SHELL SCRIPTING
+--------------------------------------------------------------------------------
+
+Q1. Create variables for your name, city and favourite color. Print them in a sentence.
+
+ANS:
+#!/bin/bash
+name="vr"
+city="mathura"
+color="Purple"
+echo "My name is $name, I live in $city and my favourite color is $color."
+
+Q2. Write a script that asks for two numbers and prints their sum.
+
+ANS:
+#!/bin/bash
+read -p "Enter first number: " a
+read -p "Enter second number: " b
+sum=$((a + b))
+echo "Sum is: $sum"
+
+Q3. Create a variable that stores today's date and use it in a filename.
+
+ANS:
+#!/bin/bash
+today=$(date +%F)
+touch file_$today.txt
+echo "File created: file_$today.txt"
+
+Q4. Make a script that asks for a username and greet them personally.
+
+ANS:
+#!/bin/bash
+read -p "Enter your username: " user
+echo "Hello $user, welcome to the system!"
+
+
+--------------------------------------------------------------------------------
+LOOPS IN SHELL SCRIPTING
+--------------------------------------------------------------------------------
+
+FOR Loop - Fixed Iterations
+----------------------------
+# Method 1: Manual list
+for i in 1 2 3 4 5 6
+do
+  echo "Number: $i"
+done
+
+# Method 2: Range use karo
+for u in {1..10}
+do
+  echo "Numbers: $u"
+done
+
+WHILE Loop - Condition Based
+-----------------------------
+i=10
+while [ $i -ge 1 ]            # Jab tak i >= 1 ho
+do
+  echo $i
+  i=$((i-1))                  # Decrement karte jao
+done
+
+REVERSE Loop Example (Countdown)
+---------------------------------
+# 10 se 1 tak ulta count
+i=10
+while [ $i -ge 1 ]
+do
+  echo "Countdown: $i"
+  i=$((i-1))
+done
+echo "Blast off!"
+
+# FOR loop se bhi reverse kar sakte ho
+for i in {10..1}
+do
+  echo "Number: $i"
+done
+
+
+--------------------------------------------------------------------------------
+CONDITIONAL STATEMENTS
+--------------------------------------------------------------------------------
+
+IF-THEN-ELSE Structure
+----------------------
+num=10
+
+if [ $num -gt 33 ]            # Greater than check karo
+then
+  echo "passed"
+else
+  echo "failed"
+fi                            # if statement ka end
+
+Common Comparison Operators:
+  -gt = Greater than
+  -ge = Greater than or equal to
+  -lt = Less than
+  -le = Less than or equal to
+  -eq = Equal to
+  -ne = Not equal to
+
+
+--------------------------------------------------------------------------------
+QUICK COMMAND REFERENCE
+--------------------------------------------------------------------------------
+
+pwd         Current directory batata hai
+ls          Files list karta hai
+cd          Directory change karta hai
+mkdir       New folder banata hai
+touch       Empty file create karta hai
+rm          File delete karta hai
+cp          File copy karta hai
+mv          File move/rename karta hai
+cat         File ka pura content dikhata hai
+less        File ko page by page dekhne ke liye
+tail        File ki last lines dikhata hai
+nano        Text editor open karta hai
+chmod       Permission change karta hai
+grep        Text search karta hai
+df          Disk space usage check karta hai
+man         Command ka manual dikhata hai
+
+
+--------------------------------------------------------------------------------
+NOTE TO SELF
+--------------------------------------------------------------------------------
+
+Practice makes perfect! Har command ko terminal pe try karo. Theory padhna alag
+baat hai, hands-on experience alag level ki learning deta hai!
+
+Keep Learning, Keep Growing!
+

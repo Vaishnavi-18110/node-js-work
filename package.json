@@ -1,0 +1,21 @@
+{
+  "name": "js",
+  "version": "1.0.0",
+  "main": "day1.js",
+  "scripts": {
+    "start": "node day2.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "vr" : "Hello i am vaishnavi",
+    "section" : "i am in section J",
+    "class" : "nodemon day2.js"
+    
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "express": "^5.2.1",
+    "nodemon": "^3.1.11"
+  }
+}

@@ -1,0 +1,35 @@
+mkdir practice
+cd practice
+git init
+
+git add .
+git commit -m "Initial commit"
+
+git branch -M main
+git push -u origin main
+
+git checkout -b feature1
+git add file.txt
+git commit -m "new branch change"
+
+git checkout main
+git merge feature1
+cat file.txt
+
+git branch -d feature1
+
+git checkout -b feature
+echo "conflict" > file.txt
+git add conflict.txt
+git commit -m "Changed in feature branch"
+
+git checkout main
+echo "conflict from main" > file.txt
+git add file.txt
+git commit -m "Changed in main branch"
+
+git merge feature
+cat file.txt
+nano file.txt
+git add file.txt
+git commit -m "Resolved merge conflict"

@@ -1,0 +1,14 @@
+npm init -y
+
+npm install express
+npm install nodemon
+npm test
+npm start
+npm run
+npm i express
+npm i nodemon --save-dev
+
+
+npm update express
+
+npm uninstall express
